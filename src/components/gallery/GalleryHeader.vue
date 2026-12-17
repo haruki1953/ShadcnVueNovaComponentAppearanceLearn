@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { LayersIcon, MenuIcon, MoonIcon, SunIcon } from '@lucide/vue'
+import { LayersIcon, MenuIcon, MoonIcon, SparklesIcon, SunIcon } from '@lucide/vue'
+import { RouterLink } from 'vue-router'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -51,7 +52,13 @@ function scrollTop() {
       </a>
 
       <div class="ml-auto flex items-center gap-2">
-        <Badge variant="outline" class="bg-background/60 hidden h-6 gap-1.5 px-2.5 text-[11px] sm:inline-flex">
+        <Button variant="outline" size="sm" class="bg-background/60 gap-1.5 px-2.5" as-child>
+          <RouterLink to="/official" aria-label="官方精选卡片">
+            <SparklesIcon />
+            <span class="hidden sm:inline">官方精选</span>
+          </RouterLink>
+        </Button>
+        <Badge variant="outline" class="bg-background/60 hidden h-6 gap-1.5 px-2.5 text-[11px] lg:inline-flex">
           <span class="bg-foreground size-1.5 rounded-full" aria-hidden="true" />
           68 个组件 · 全部可交互
         </Badge>

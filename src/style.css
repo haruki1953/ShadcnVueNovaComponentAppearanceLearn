@@ -185,8 +185,28 @@
   mask-image: radial-gradient(ellipse 70% 80% at 30% 30%, black 20%, transparent 76%);
 }
 
+/* 官方首页 MessageScrollerDemo 里用户消息入场用的动画类 */
+@keyframes ms-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.ms-anim-slide-up {
+  animation: ms-slide-up 240ms ease-out;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .ms-anim-slide-up {
+    animation: none;
   }
 }

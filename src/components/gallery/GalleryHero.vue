@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ArrowDownIcon, LayoutGridIcon, SearchIcon, SparklesIcon } from '@lucide/vue'
+import { RouterLink } from 'vue-router'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Kbd, KbdGroup } from '@/components/ui/kbd'
@@ -108,6 +109,12 @@ function startBrowsing() {
             <KbdGroup class="ml-1.5">
               <Kbd>/</Kbd>
             </KbdGroup>
+          </Button>
+          <Button variant="outline" size="lg" class="bg-background/70 gap-1.5" as-child>
+            <RouterLink to="/official">
+              <SparklesIcon />
+              官方精选卡片
+            </RouterLink>
           </Button>
         </div>
       </div>

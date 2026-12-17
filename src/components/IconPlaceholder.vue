@@ -1,0 +1,152 @@
+<script setup lang="ts">
+import type { Component } from 'vue'
+import {
+  ActivityIcon,
+  AlertCircleIcon,
+  ArrowLeftIcon,
+  ArrowLeftRightIcon,
+  ArrowRightIcon,
+  AudioLinesIcon,
+  BellIcon,
+  CalendarIcon,
+  CameraIcon,
+  CarIcon,
+  CheckCircle2Icon,
+  CheckIcon,
+  ChevronDownIcon,
+  ChevronRightIcon,
+  ChevronUpIcon,
+  CircleAlertIcon,
+  CircleHelpIcon,
+  CirclePlusIcon,
+  CloudIcon,
+  CoffeeIcon,
+  ContainerIcon,
+  CopyIcon,
+  CreditCardIcon,
+  DownloadIcon,
+  FileBarChartIcon,
+  FileTextIcon,
+  GaugeIcon,
+  GlobeIcon,
+  ImageIcon,
+  InfoIcon,
+  LayoutDashboardIcon,
+  Loader2Icon,
+  LockIcon,
+  LockKeyholeIcon,
+  MessageSquareIcon,
+  MinusIcon,
+  MonitorIcon,
+  MoreHorizontalIcon,
+  PlusIcon,
+  RefreshCwIcon,
+  RepeatIcon,
+  SearchIcon,
+  ServerIcon,
+  SettingsIcon,
+  ShareIcon,
+  ShieldIcon,
+  ShoppingBagIcon,
+  ShoppingCartIcon,
+  SquareIcon,
+  SunIcon,
+  TargetIcon,
+  ThermometerIcon,
+  TimerIcon,
+  TrashIcon,
+  TrendingUpIcon,
+  TvIcon,
+  UploadCloudIcon,
+  UserIcon,
+  Volume2Icon,
+  WalletIcon,
+  XIcon,
+  ZapIcon,
+} from '@lucide/vue'
+import { computed } from 'vue'
+
+/**
+ * 官方预览页里的 IconPlaceholder 支持 lucide / tabler / hugeicons / phosphor / remixicon 五套图标。
+ * 本项目统一用 @lucide/vue：只读取 `lucide` 属性，用显式映射表渲染，避免 namespace import 把 7000+ 图标全打进包。
+ */
+const props = defineProps<{
+  lucide?: string
+  tabler?: string
+  hugeicons?: string
+  phosphor?: string
+  remixicon?: string
+}>()
+
+defineOptions({ inheritAttrs: false })
+
+const iconMap: Record<string, Component> = {
+  ActivityIcon,
+  AlertCircleIcon,
+  ArrowLeftIcon,
+  ArrowLeftRightIcon,
+  ArrowRightIcon,
+  AudioLinesIcon,
+  BellIcon,
+  CalendarIcon,
+  CameraIcon,
+  CarIcon,
+  CheckCircle2Icon,
+  CheckIcon,
+  ChevronDownIcon,
+  ChevronRightIcon,
+  ChevronUpIcon,
+  CircleAlertIcon,
+  CircleHelpIcon,
+  CirclePlusIcon,
+  CloudIcon,
+  CoffeeIcon,
+  ContainerIcon,
+  CopyIcon,
+  CreditCardIcon,
+  DownloadIcon,
+  FileBarChartIcon,
+  FileTextIcon,
+  GaugeIcon,
+  GlobeIcon,
+  ImageIcon,
+  InfoIcon,
+  LayoutDashboardIcon,
+  Loader2Icon,
+  LockIcon,
+  LockKeyholeIcon,
+  MessageSquareIcon,
+  MinusIcon,
+  MonitorIcon,
+  MoreHorizontalIcon,
+  PlusIcon,
+  RefreshCwIcon,
+  RepeatIcon,
+  SearchIcon,
+  ServerIcon,
+  SettingsIcon,
+  ShareIcon,
+  ShieldIcon,
+  ShoppingBagIcon,
+  ShoppingCartIcon,
+  SunIcon,
+  TargetIcon,
+  ThermometerIcon,
+  TimerIcon,
+  TrashIcon,
+  TrendingUpIcon,
+  TvIcon,
+  UploadCloudIcon,
+  UserIcon,
+  Volume2Icon,
+  WalletIcon,
+  XIcon,
+  ZapIcon,
+}
+
+const icon = computed<Component>(() => (props.lucide ? iconMap[props.lucide] ?? SquareIcon : SquareIcon))
+</script>
+
+<template>
+  <component :is="icon" v-bind="$attrs" />
+</template>
