@@ -1,0 +1,58 @@
+# Nova Gallery · shadcn-vue 组件外观图鉴
+
+把 **shadcn-vue `reka-nova` 风格的全部 68 个 UI 组件** 放在一个页面里，方便逐个看外观、点交互、读源码。只用来看和学，不是产品模板。
+
+## 快速开始
+
+```bash
+pnpm install        # 依赖版本与 shadcn-gallery 对齐，本机 store 大多可复用
+pnpm dev            # 本地预览（默认 http://localhost:5173）
+pnpm build          # 类型检查 + 生产构建（唯一验收标准）
+pnpm preview        # 预览 dist/（默认 http://localhost:4173）
+```
+
+## 页面里有什么
+
+- **单页 68 个组件**，按 5 类分组：
+  - 基础元素 15 · 表单选择 15 · 展示反馈 16 · 浮层导航 15 · 对话智能 7
+- **56 个常规卡片 + 9 个跨两列宽卡片**（Carousel、Chart、Code Block、Message Scroller、Navigation Menu、Questionnaire、Resizable、Sidebar、Table 等需要横向空间的组件）。
+- **每个示例都可真实交互**：弹窗、抽屉、菜单、命令面板、日期选择、问卷、轮播、可拖拽分栏、可折叠侧边栏、Toast 等。
+- **查看源码**：每张卡片右下角点「查看源码」，右侧面板按需加载该组件的全部 `.vue` / `.ts` 文件，可切换文件、复制源码，并显示 npm 依赖与组合组件。
+- **浅色 / 深色主题**：右上角切换，记忆在 `localStorage`；只使用 Nova 语义色变量。
+- **找组件**：
+  - 吸顶分类 Tabs 只看某一类；
+  - 搜索框支持组件名、中文说明、分类、npm 依赖；按 `/` 快速聚焦，输入框内 `Esc` 清空；
+  - 左侧目录（移动端在左上角菜单里）点分类筛选，点组件名直接跳到卡片；
+  - Hero 区右侧是 Nova 主题变量速览：色板、图表色阶、圆角推导与字体。
+
+## 适合怎么看
+
+1. 先扫一遍 Hero 右侧的主题变量卡，对 Nova 的中性灰阶、`0.625rem` 基准圆角和图表色阶有个印象。
+2. 从「基础元素」往下滚，对比 Button 的 6 种变体 × 8 种尺寸、Badge、Input、Toggle 等高频件的默认尺寸与状态。
+3. 遇到感兴趣的组件，直接点开弹层、菜单、表单试用；再点「查看源码」对照实现。
+4. 切到深色模式，检查同一组组件在暗色下的描边与层次。
+
+## 项目结构（简版）
+
+```
+src/
+├── components/ui/          # 68 个 Nova 组件源码（477 个文件，官方注册表快照）
+├── components/gallery/     # 顶栏、侧栏、Hero、工具栏、展品卡、源码面板
+├── components/showcase/demos/  # 68 个 <Name>Demo.vue 示例
+├── pages/GalleryPage.vue   # 唯一页面与筛选、跳转状态
+├── showcase/               # catalog.json、registry.ts、types.ts
+├── lib/                    # source.ts（源码懒加载）、utils.ts
+└── style.css               # Nova 主题变量 + 自托管 Geist 字体 + 展厅工具类
+```
+
+更详细的定位、技术栈、代码约定、踩坑速查、本地 UI 生成物改动与验收记录见 [AGENTS.md](./AGENTS.md)。
+
+## 关于数据与素材
+
+- 组件源码与元数据来自官方 `reka-nova` 注册表快照（2026-12-14），与参考项目 `shadcn-gallery` 的快照一致；`src/components/ui/` 只有 4 处为构建 / 页面体验做的本地改动，全部记录在 `AGENTS.md` 第 7 节。
+- 字体 Geist Variable 自托管在 `public/fonts/`（约 29 KB），插画 / 头像为 `public/images/` 下的本地 SVG，页面不发任何网络请求。
+- 图表示例用原生 SVG 消费 `ChartContainer` 注入的 `--color-*` 变量，因此没有安装 `@unovis/vue`。
+
+## 说明
+
+本项目仅用于本地学习与外观参考；shadcn-vue、Reka UI、Lucide 等版权归各自项目所有。
