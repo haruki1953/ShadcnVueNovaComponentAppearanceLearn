@@ -1,0 +1,771 @@
+[
+  {
+    "name": "accordion",
+    "title": "Accordion",
+    "dependencies": [
+      "reka-ui",
+      "@vueuse/core",
+      "cn"
+    ],
+    "registryDependencies": [],
+    "fileCount": 5
+  },
+  {
+    "name": "alert",
+    "title": "Alert",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [],
+    "fileCount": 5
+  },
+  {
+    "name": "alert-dialog",
+    "title": "Alert Dialog",
+    "dependencies": [
+      "reka-ui",
+      "@vueuse/core",
+      "cn"
+    ],
+    "registryDependencies": [
+      "button"
+    ],
+    "fileCount": 11
+  },
+  {
+    "name": "aspect-ratio",
+    "title": "Aspect Ratio",
+    "dependencies": [
+      "reka-ui"
+    ],
+    "registryDependencies": [],
+    "fileCount": 2
+  },
+  {
+    "name": "attachment",
+    "title": "Attachment",
+    "dependencies": [
+      "cn",
+      "reka-ui"
+    ],
+    "registryDependencies": [
+      "button"
+    ],
+    "fileCount": 10
+  },
+  {
+    "name": "avatar",
+    "title": "Avatar",
+    "dependencies": [
+      "cn",
+      "reka-ui",
+      "@vueuse/core"
+    ],
+    "registryDependencies": [],
+    "fileCount": 7
+  },
+  {
+    "name": "badge",
+    "title": "Badge",
+    "dependencies": [
+      "reka-ui",
+      "@vueuse/core",
+      "cn"
+    ],
+    "registryDependencies": [],
+    "fileCount": 2
+  },
+  {
+    "name": "breadcrumb",
+    "title": "Breadcrumb",
+    "dependencies": [
+      "cn",
+      "reka-ui"
+    ],
+    "registryDependencies": [],
+    "fileCount": 8
+  },
+  {
+    "name": "bubble",
+    "title": "Bubble",
+    "dependencies": [
+      "reka-ui",
+      "cn"
+    ],
+    "registryDependencies": [],
+    "fileCount": 5
+  },
+  {
+    "name": "button",
+    "title": "Button",
+    "dependencies": [
+      "reka-ui",
+      "cn"
+    ],
+    "registryDependencies": [],
+    "fileCount": 2
+  },
+  {
+    "name": "button-group",
+    "title": "Button Group",
+    "dependencies": [
+      "cn",
+      "reka-ui",
+      "@vueuse/core"
+    ],
+    "registryDependencies": [
+      "separator"
+    ],
+    "fileCount": 4
+  },
+  {
+    "name": "calendar",
+    "title": "Calendar",
+    "dependencies": [
+      "reka-ui",
+      "@vueuse/core",
+      "cn"
+    ],
+    "registryDependencies": [
+      "native-select",
+      "button"
+    ],
+    "fileCount": 13
+  },
+  {
+    "name": "card",
+    "title": "Card",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [],
+    "fileCount": 8
+  },
+  {
+    "name": "carousel",
+    "title": "Carousel",
+    "dependencies": [
+      "cn",
+      "embla-carousel-vue",
+      "@vueuse/core"
+    ],
+    "registryDependencies": [
+      "button"
+    ],
+    "fileCount": 8
+  },
+  {
+    "name": "chart",
+    "title": "Chart",
+    "dependencies": [
+      "cn",
+      "reka-ui",
+      "@vueuse/core"
+    ],
+    "registryDependencies": [],
+    "fileCount": 6
+  },
+  {
+    "name": "checkbox",
+    "title": "Checkbox",
+    "dependencies": [
+      "reka-ui",
+      "@vueuse/core",
+      "cn"
+    ],
+    "registryDependencies": [],
+    "fileCount": 2
+  },
+  {
+    "name": "code-block",
+    "title": "Code Block",
+    "dependencies": [
+      "cn",
+      "reka-ui",
+      "@vueuse/core",
+      "shiki"
+    ],
+    "registryDependencies": [
+      "button"
+    ],
+    "fileCount": 12
+  },
+  {
+    "name": "collapsible",
+    "title": "Collapsible",
+    "dependencies": [
+      "reka-ui"
+    ],
+    "registryDependencies": [],
+    "fileCount": 4
+  },
+  {
+    "name": "combobox",
+    "title": "Combobox",
+    "dependencies": [
+      "reka-ui",
+      "@vueuse/core",
+      "cn"
+    ],
+    "registryDependencies": [
+      "input-group"
+    ],
+    "fileCount": 12
+  },
+  {
+    "name": "command",
+    "title": "Command",
+    "dependencies": [
+      "reka-ui",
+      "@vueuse/core",
+      "cn"
+    ],
+    "registryDependencies": [
+      "dialog",
+      "input-group"
+    ],
+    "fileCount": 10
+  },
+  {
+    "name": "context-menu",
+    "title": "Context Menu",
+    "dependencies": [
+      "reka-ui",
+      "@vueuse/core",
+      "cn"
+    ],
+    "registryDependencies": [],
+    "fileCount": 16
+  },
+  {
+    "name": "dialog",
+    "title": "Dialog",
+    "dependencies": [
+      "reka-ui",
+      "@vueuse/core",
+      "cn"
+    ],
+    "registryDependencies": [
+      "button"
+    ],
+    "fileCount": 11
+  },
+  {
+    "name": "drawer",
+    "title": "Drawer",
+    "dependencies": [
+      "reka-ui",
+      "@vueuse/core",
+      "cn"
+    ],
+    "registryDependencies": [],
+    "fileCount": 10
+  },
+  {
+    "name": "dropdown-menu",
+    "title": "Dropdown Menu",
+    "dependencies": [
+      "reka-ui",
+      "@vueuse/core",
+      "cn"
+    ],
+    "registryDependencies": [],
+    "fileCount": 15
+  },
+  {
+    "name": "empty",
+    "title": "Empty",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [],
+    "fileCount": 7
+  },
+  {
+    "name": "field",
+    "title": "Field",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "label",
+      "separator"
+    ],
+    "fileCount": 11
+  },
+  {
+    "name": "form",
+    "title": "Form",
+    "dependencies": [
+      "reka-ui",
+      "cn",
+      "vee-validate"
+    ],
+    "registryDependencies": [
+      "label"
+    ],
+    "fileCount": 8
+  },
+  {
+    "name": "hover-card",
+    "title": "Hover Card",
+    "dependencies": [
+      "reka-ui",
+      "@vueuse/core",
+      "cn"
+    ],
+    "registryDependencies": [],
+    "fileCount": 4
+  },
+  {
+    "name": "input",
+    "title": "Input",
+    "dependencies": [
+      "@vueuse/core",
+      "cn"
+    ],
+    "registryDependencies": [],
+    "fileCount": 2
+  },
+  {
+    "name": "input-group",
+    "title": "Input Group",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "button",
+      "input",
+      "textarea"
+    ],
+    "fileCount": 7
+  },
+  {
+    "name": "input-otp",
+    "title": "Input OTP",
+    "dependencies": [
+      "vue-input-otp",
+      "@vueuse/core",
+      "cn",
+      "reka-ui"
+    ],
+    "registryDependencies": [],
+    "fileCount": 5
+  },
+  {
+    "name": "item",
+    "title": "Item",
+    "dependencies": [
+      "reka-ui",
+      "cn"
+    ],
+    "registryDependencies": [
+      "separator"
+    ],
+    "fileCount": 11
+  },
+  {
+    "name": "kbd",
+    "title": "Kbd",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [],
+    "fileCount": 3
+  },
+  {
+    "name": "label",
+    "title": "Label",
+    "dependencies": [
+      "reka-ui",
+      "@vueuse/core",
+      "cn"
+    ],
+    "registryDependencies": [],
+    "fileCount": 2
+  },
+  {
+    "name": "marker",
+    "title": "Marker",
+    "dependencies": [
+      "reka-ui",
+      "cn"
+    ],
+    "registryDependencies": [],
+    "fileCount": 4
+  },
+  {
+    "name": "menubar",
+    "title": "Menubar",
+    "dependencies": [
+      "reka-ui",
+      "@vueuse/core",
+      "cn"
+    ],
+    "registryDependencies": [],
+    "fileCount": 16
+  },
+  {
+    "name": "message",
+    "title": "Message",
+    "dependencies": [
+      "reka-ui",
+      "cn"
+    ],
+    "registryDependencies": [],
+    "fileCount": 7
+  },
+  {
+    "name": "message-scroller",
+    "title": "Message Scroller",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "button"
+    ],
+    "fileCount": 8
+  },
+  {
+    "name": "native-select",
+    "title": "Native Select",
+    "dependencies": [
+      "reka-ui",
+      "@vueuse/core",
+      "cn"
+    ],
+    "registryDependencies": [],
+    "fileCount": 4
+  },
+  {
+    "name": "navigation-menu",
+    "title": "Navigation Menu",
+    "dependencies": [
+      "reka-ui",
+      "@vueuse/core",
+      "cn"
+    ],
+    "registryDependencies": [],
+    "fileCount": 9
+  },
+  {
+    "name": "number-field",
+    "title": "Number Field",
+    "dependencies": [
+      "reka-ui",
+      "@vueuse/core",
+      "cn"
+    ],
+    "registryDependencies": [],
+    "fileCount": 6
+  },
+  {
+    "name": "pagination",
+    "title": "Pagination",
+    "dependencies": [
+      "reka-ui",
+      "@vueuse/core",
+      "cn"
+    ],
+    "registryDependencies": [
+      "button"
+    ],
+    "fileCount": 10
+  },
+  {
+    "name": "pin-input",
+    "title": "Pin Input",
+    "dependencies": [
+      "reka-ui",
+      "@vueuse/core",
+      "cn"
+    ],
+    "registryDependencies": [],
+    "fileCount": 5
+  },
+  {
+    "name": "popover",
+    "title": "Popover",
+    "dependencies": [
+      "reka-ui",
+      "@vueuse/core",
+      "cn"
+    ],
+    "registryDependencies": [],
+    "fileCount": 8
+  },
+  {
+    "name": "progress",
+    "title": "Progress",
+    "dependencies": [
+      "reka-ui",
+      "@vueuse/core",
+      "cn"
+    ],
+    "registryDependencies": [],
+    "fileCount": 2
+  },
+  {
+    "name": "questionnaire",
+    "title": "Questionnaire",
+    "dependencies": [
+      "cn",
+      "reka-ui"
+    ],
+    "registryDependencies": [
+      "button"
+    ],
+    "fileCount": 17
+  },
+  {
+    "name": "radio-group",
+    "title": "Radio Group",
+    "dependencies": [
+      "reka-ui",
+      "@vueuse/core",
+      "cn"
+    ],
+    "registryDependencies": [],
+    "fileCount": 3
+  },
+  {
+    "name": "range-calendar",
+    "title": "Range Calendar",
+    "dependencies": [
+      "reka-ui",
+      "@vueuse/core",
+      "cn"
+    ],
+    "registryDependencies": [
+      "button"
+    ],
+    "fileCount": 13
+  },
+  {
+    "name": "resizable",
+    "title": "Resizable",
+    "dependencies": [
+      "reka-ui",
+      "@vueuse/core",
+      "cn"
+    ],
+    "registryDependencies": [],
+    "fileCount": 4
+  },
+  {
+    "name": "scroll-area",
+    "title": "Scroll Area",
+    "dependencies": [
+      "reka-ui",
+      "@vueuse/core",
+      "cn"
+    ],
+    "registryDependencies": [],
+    "fileCount": 3
+  },
+  {
+    "name": "select",
+    "title": "Select",
+    "dependencies": [
+      "reka-ui",
+      "@vueuse/core",
+      "cn"
+    ],
+    "registryDependencies": [],
+    "fileCount": 12
+  },
+  {
+    "name": "separator",
+    "title": "Separator",
+    "dependencies": [
+      "reka-ui",
+      "@vueuse/core",
+      "cn"
+    ],
+    "registryDependencies": [],
+    "fileCount": 2
+  },
+  {
+    "name": "sheet",
+    "title": "Sheet",
+    "dependencies": [
+      "reka-ui",
+      "@vueuse/core",
+      "cn"
+    ],
+    "registryDependencies": [
+      "button"
+    ],
+    "fileCount": 10
+  },
+  {
+    "name": "sidebar",
+    "title": "Sidebar",
+    "dependencies": [
+      "cn",
+      "reka-ui",
+      "@vueuse/core"
+    ],
+    "registryDependencies": [
+      "sheet",
+      "input",
+      "tooltip",
+      "skeleton",
+      "separator",
+      "button"
+    ],
+    "fileCount": 26
+  },
+  {
+    "name": "skeleton",
+    "title": "Skeleton",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [],
+    "fileCount": 2
+  },
+  {
+    "name": "slider",
+    "title": "Slider",
+    "dependencies": [
+      "reka-ui",
+      "@vueuse/core",
+      "cn"
+    ],
+    "registryDependencies": [],
+    "fileCount": 2
+  },
+  {
+    "name": "sonner",
+    "title": "Sonner",
+    "dependencies": [
+      "vue-sonner",
+      "@vueuse/core",
+      "cn"
+    ],
+    "registryDependencies": [],
+    "fileCount": 2
+  },
+  {
+    "name": "spinner",
+    "title": "Spinner",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [],
+    "fileCount": 2
+  },
+  {
+    "name": "stepper",
+    "title": "Stepper",
+    "dependencies": [
+      "reka-ui",
+      "@vueuse/core",
+      "cn"
+    ],
+    "registryDependencies": [],
+    "fileCount": 8
+  },
+  {
+    "name": "switch",
+    "title": "Switch",
+    "dependencies": [
+      "reka-ui",
+      "@vueuse/core",
+      "cn"
+    ],
+    "registryDependencies": [],
+    "fileCount": 2
+  },
+  {
+    "name": "table",
+    "title": "Table",
+    "dependencies": [
+      "cn",
+      "@vueuse/core"
+    ],
+    "registryDependencies": [],
+    "fileCount": 10
+  },
+  {
+    "name": "tabs",
+    "title": "Tabs",
+    "dependencies": [
+      "reka-ui",
+      "@vueuse/core",
+      "cn"
+    ],
+    "registryDependencies": [],
+    "fileCount": 5
+  },
+  {
+    "name": "tags-input",
+    "title": "Tags Input",
+    "dependencies": [
+      "reka-ui",
+      "@vueuse/core",
+      "cn"
+    ],
+    "registryDependencies": [],
+    "fileCount": 6
+  },
+  {
+    "name": "textarea",
+    "title": "Textarea",
+    "dependencies": [
+      "@vueuse/core",
+      "cn"
+    ],
+    "registryDependencies": [],
+    "fileCount": 2
+  },
+  {
+    "name": "toggle",
+    "title": "Toggle",
+    "dependencies": [
+      "reka-ui",
+      "@vueuse/core",
+      "cn"
+    ],
+    "registryDependencies": [],
+    "fileCount": 2
+  },
+  {
+    "name": "toggle-group",
+    "title": "Toggle Group",
+    "dependencies": [
+      "reka-ui",
+      "@vueuse/core",
+      "cn"
+    ],
+    "registryDependencies": [
+      "toggle"
+    ],
+    "fileCount": 3
+  },
+  {
+    "name": "tooltip",
+    "title": "Tooltip",
+    "dependencies": [
+      "reka-ui",
+      "@vueuse/core",
+      "cn"
+    ],
+    "registryDependencies": [],
+    "fileCount": 5
+  },
+  {
+    "name": "trace",
+    "title": "Trace",
+    "dependencies": [
+      "cn",
+      "reka-ui",
+      "@vueuse/core"
+    ],
+    "registryDependencies": [
+      "collapsible"
+    ],
+    "fileCount": 9
+  }
+]

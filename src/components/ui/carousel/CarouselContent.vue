@@ -10,6 +10,8 @@ defineOptions({
 const props = defineProps<WithClassAsProps>()
 
 const { carouselRef, orientation } = useCarousel()
+// 本地改动：模板里的字符串 ref 不会被 noUnusedLocals 识别为读取，这里显式引用一次。
+void carouselRef
 </script>
 
 <template>

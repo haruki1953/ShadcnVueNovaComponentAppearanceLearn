@@ -16,7 +16,8 @@ const props = withDefaults(defineProps<{
 
 const { id, config } = useChart()
 
-const payload = computed(() => Object.entries(config.value).map(([key, value]) => {
+// 本地改动：回调参数 value 未使用，去掉以满足 noUnusedParameters。
+const payload = computed(() => Object.entries(config.value).map(([key]) => {
   return {
     key: props.nameKey || key,
     itemConfig: config.value[key],

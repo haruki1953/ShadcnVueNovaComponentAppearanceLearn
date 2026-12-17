@@ -1,9 +1,12 @@
 <script setup lang="ts">
-import { Button } from '@/components/ui/button'
+import { Toaster } from '@/components/ui/sonner'
+import { TooltipProvider } from '@/components/ui/tooltip'
+import GalleryPage from '@/pages/GalleryPage.vue'
 </script>
 
 <template>
-  <main class="flex min-h-svh items-center justify-center">
-    <Button>Nova Gallery 启动中</Button>
-  </main>
+  <TooltipProvider :delay-duration="150">
+    <GalleryPage />
+  </TooltipProvider>
+  <Toaster position="bottom-right" :duration="2600" />
 </template>

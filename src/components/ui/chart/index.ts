@@ -26,4 +26,6 @@ interface ChartContextProps {
 
 export const [useChart, provideChartContext] = createContext<ChartContextProps>('Chart')
 
-export { VisCrosshair as ChartCrosshair, VisTooltip as ChartTooltip } from '@unovis/vue'
+// 本地改动：移除对 @unovis/vue 的转出口。本项目只展示 Nova 外观、不引入 Unovis 图表库；
+// ChartContainer / ChartTooltipContent 等容器与配色能力完整保留，图表示例用原生 SVG 绘制。
+// export { VisCrosshair as ChartCrosshair, VisTooltip as ChartTooltip } from '@unovis/vue'
