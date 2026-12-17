@@ -1,7 +1,7 @@
 # AGENTS.md
 
 > 全局 `AGENTS.md`（`~/.config/opencode/AGENTS.md`）已经覆盖：双机分工、工具链与代理、Syncthing 规则、git 权限、资源约束、语言要求。
-> **本文件只写这个项目专属的内容**：定位、技术栈、页面结构、代码约定、本地的 UI 生成物改动、验收标准。
+> **本文件只写这个项目专属的内容**：定位、技术栈、页面结构、代码约定、学习笔记、本地的 UI 生成物改动、验收标准。
 
 ## 1. 项目定位
 
@@ -50,7 +50,8 @@
 
 - **不要**把 `typecheck` 改回 `vue-tsc --noEmit`：本仓库是 solution-style `tsconfig.json`（`files: []` + `references`），`--noEmit` 不会检查被引用的 `tsconfig.app.json`，会给出“假通过”。必须用 `vue-tsc -b`。
 - `vite build` 会提示主 chunk 超过 500 kB（约 1.2 MB / gzip 约 330 kB）。这是单页一次性加载 68 个示例 + Reka UI 的正常结果，本机自用不处理；不要为了消警告引入 SSR 或复杂拆包。
-- i3 本机存在 Chrome：`C:/Program Files/Google/Chrome/Application/chrome.exe`，可用 `--headless=new --remote-debugging-port=...` 做截图 / 控制台报错 / 交互冒烟（不装 Playwright，不新增 npm 依赖）。
+- i3 本机存在 Chrome：`C:/Program Files/Google/Chrome/Application/chrome.exe`，可用 `--headless=new --remote-debugging-port=...` 做截图 / 控制台报错 / 交互冒烟（不装 Playwright，不新增 npm 依赖）。做法与注意事项见 `docs/04-踩坑与验证笔记.md` 第 4 节。
+- **预览进程由自然人手动开关**：不要常驻 `pnpm preview` / `pnpm dev`；智能体为冒烟临时起的服务，验证完就关掉。若发现 4173 端口没在监听，不要把它当成故障或自动重启（可能正是自然人手动关的）。
 
 ## 4. 目录
 
@@ -58,6 +59,12 @@
 ShadcnVueNovaComponentAppearanceLearn/
 ├── AGENTS.md
 ├── README.md
+├── docs/                        # 学习笔记（详见第 4.1 节）
+│   ├── README.md                # 笔记索引与阅读顺序
+│   ├── 01-shadcn-vue入门.md
+│   ├── 02-Nova样式变量系统.md
+│   ├── 03-与pocket-chat样式对比.md
+│   └── 04-踩坑与验证笔记.md
 ├── components.json              # shadcn-vue CLI 配置（style: reka-nova）
 ├── public/
 │   ├── favicon.svg
@@ -102,6 +109,25 @@ ShadcnVueNovaComponentAppearanceLearn/
 - 主题：`useDark({ storageKey: 'nova-gallery-theme', initialValue: 'light' })`，持久化在 localStorage；`App.vue` 只放一个全局 `TooltipProvider` 和一个 `Toaster`，示例里不要再嵌套 Provider / Toaster。
 - 源码面板：`src/lib/source.ts` 用 `import.meta.glob('/src/components/ui/*/*.{vue,ts}', { query: '?raw', import: 'default' })` 按组件名懒加载并在内存里缓存；`SourceSheet` 用 `CodeBlock` + `CodeBlockContent` 展示，复制由 `CodeBlockCopyButton` 负责。
 
+### 4.1 学习笔记（`docs/`）
+
+`docs/` 放「做完图鉴之后值得留下来」的笔记，定位是**教人理解 shadcn-vue 与 Nova 变量系统**，不是 API 文档的复制品：
+
+| 文件 | 内容 |
+| --- | --- |
+| `docs/README.md` | 索引、推荐阅读顺序、怎么配合图鉴页面学、维护约定 |
+| `docs/01-shadcn-vue入门.md` | shadcn-vue 是源码分发而非普通 npm 组件库；`cva` / `cn` / Reka UI / Tailwind 各自分工；以 Button、Card 为例怎么读源码；用图鉴学组件的 5 条路线；改组件该改哪里 |
+| `docs/02-Nova样式变量系统.md` | 逐段拆 `src/style.css`：`@theme inline`、`:root` / `.dark` 每个 token、oklch、半径推导、暗色机制、Tailwind v4 与 v3 差异、4 个换肤练习、调试排查 |
+| `docs/03-与pocket-chat样式对比.md` | 与 `E:\Project\TempProject\LearnProject261212\pocket-chat\vue3` 的逐项对比：库驱动 vs 源码驱动、四套变量 vs 两层、透明度 / 暗色 / 圆角 / 动效 / 工程差异、类名映射表、互相借鉴与迁移建议 |
+| `docs/04-踩坑与验证笔记.md` | 构建类型、Reka / Nova API、布局交互的踩坑记录，以及 Chrome headless 验证方法 |
+
+维护规则：
+
+- 事实以源码为准：改了 `src/style.css` 的 token、依赖版本、`src/components/ui/` 的本地改动或 `pocket-chat\vue3` 的对应实现后，同步更新相关篇目与 `AGENTS.md` 第 7 节。
+- `pocket-chat\vue3` 只作为**只读参考**，本项目任何任务都不修改它；引用它的结论时写清文件路径（必要时带行号）。
+- 不写没验证过的 API；示例代码片段尽量能直接对应到本仓库文件。
+- 笔记更新与代码改动一起提交，提交信息用 `docs(notes): ...` 或对应 `type(scope)`。
+
 ## 5. 示例（demos）编写约定
 
 每个示例是一个独立 SFC，文件名必须严格等于 `toPascal(组件名) + 'Demo.vue'`（例如 `alert-dialog` → `AlertDialogDemo.vue`）。
@@ -144,6 +170,7 @@ ShadcnVueNovaComponentAppearanceLearn/
 - 字体：`src/style.css` 用 `@font-face` 加载 `public/fonts/geist-latin-wght-normal.woff2`（Fontsource CDN 下载的 Geist Variable，约 29 KB），中文回退 `PingFang SC / Microsoft YaHei`；不要改回 Google Fonts 外链。
 - `src/style.css` 末尾的展厅工具类：`.demo-stage`（点阵舞台背景）、`.nice-scroll`（细滚动条）、`.hero-grid`（Hero 网格，带 `mask-image`）、`@media (prefers-reduced-motion)` 关闭平滑滚动。除此之外不写全局样式。
 - 官方组件说明与设计细节可参考 `E:\Project\TempProject\LearnProject261212\shadcn-gallery\docs\nova-风格笔记.md`。
+- 想弄明白变量每一层怎么来的、怎么加 token / 换主色，看本项目 `docs/02-Nova样式变量系统.md`；和 `pocket-chat\vue3` 的对照看 `docs/03-与pocket-chat样式对比.md`。
 
 ## 7. `src/components/ui/` 的本地改动（重要）
 
@@ -172,11 +199,12 @@ ShadcnVueNovaComponentAppearanceLearn/
 - [x] 单页内 68 个组件全部渲染，5 个分类分组正确：15 / 15 / 16 / 15 / 7。
 - [x] 1440px 与 390px 宽度下 `document.scrollWidth <= innerWidth`，无页面级横向溢出。
 - [x] 搜索、空状态、分类 Tabs、侧栏跳转（含吸顶偏移与高亮）、`/` 快捷键、清空筛选可用。
-- [x] 浅色 / 深色切换正常并持久化； Semantic 色生效，无白底漏出。
+- [x] 浅色 / 深色切换正常并持久化；语义色生效，无白底漏出。
 - [x] 68 个示例在 Chrome headless 下无 `Runtime.exceptionThrown`、无 console error / warning；关键交互（Dialog、AlertDialog、Sheet、Drawer、Popover、DropdownMenu、ContextMenu、Select、Combobox、Command、Pagination、Questionnaire、MessageScroller、Stepper、Progress、Accordion、Tabs、Sidebar、Tooltip、HoverCard、NavigationMenu）实测通过。
 - [x] 源码面板可按组件懒加载全部源码文件、切换文件、复制按钮可用，依赖 / 组合组件信息正确。
 - [x] 移动端（390px）：目录 Sheet 打开、点分类筛选并自动关闭。
-- [ ] 自然人浏览器里的视觉与手感终验（智能体看不到界面，最终以自然人截图为准）。
+- [x] 自然人浏览器里的整体效果验收（2026-12-17 已确认“效果很好”）；之后每次改样式 / 加示例仍建议由自然人截图复核。
+- [x] `docs/` 学习笔记 4 篇 + 索引完成，且与 `pocket-chat\vue3`、`src/style.css` 当前源码核对一致。
 
 ## 10. 明确不做
 
@@ -191,3 +219,5 @@ ShadcnVueNovaComponentAppearanceLearn/
 - 给每个 demo 配「官网文档链接」或「这个组件依赖哪些组件」的徽标。
 - 用 `shiki` 给源码面板加语法高亮（目前刻意不加载以控制体积）。
 - 导出组件外观截图 / 整页 PDF 作为速查表。
+- 在页面里加一个「学习笔记」入口（例如 Hero 或页脚链接），把 `docs/` 的内容做成可浏览的页面；目前笔记只以 Markdown 文件存在 `docs/`。
+- 增加「跟随系统主题」选项（当前 `useDark` 默认浅色，只有浅 / 深切换；VueUse 已支持 `auto` 存储值）。

@@ -47,6 +47,15 @@ src/
 
 更详细的定位、技术栈、代码约定、踩坑速查、本地 UI 生成物改动与验收记录见 [AGENTS.md](./AGENTS.md)。
 
+## 学习笔记（`docs/`）
+
+除了看组件，这个项目还留了一套可以慢慢读的笔记，全部在 [`docs/`](./docs/README.md)：
+
+- [01 · shadcn-vue 入门](./docs/01-shadcn-vue入门.md)：它为什么不是普通 npm 组件库；`cva` / `cn` / Reka UI / Tailwind 各自管什么；怎么读一个组件的源码；用图鉴学组件的 5 条路线。
+- [02 · Nova 样式变量系统](./docs/02-Nova样式变量系统.md)：逐段拆 `src/style.css`，讲清 `@theme inline`、`:root` / `.dark`、oklch、圆角推导、暗色机制、Tailwind v4 与 v3 的差异，附 4 个换肤练习。
+- [03 · 与 pocket-chat\vue3 的样式对比](./docs/03-与pocket-chat样式对比.md)：库驱动（Element Plus + Naive UI + Sass + Tailwind v3）vs 源码驱动（shadcn-vue + Reka UI + Tailwind v4），含变量分层、透明度、暗色、圆角、动效、类名映射和互相借鉴的思路。
+- [04 · 踩坑与验证笔记](./docs/04-踩坑与验证笔记.md)：类型检查、Reka / Nova API、布局交互的坑，以及 Chrome headless 验证方法。
+
 ## 关于数据与素材
 
 - 组件源码与元数据来自官方 `reka-nova` 注册表快照（2026-12-14），与参考项目 `shadcn-gallery` 的快照一致；`src/components/ui/` 只有 4 处为构建 / 页面体验做的本地改动，全部记录在 `AGENTS.md` 第 7 节。
