@@ -5,17 +5,20 @@
 
 ## 1. 项目定位
 
-- **shadcn-vue × Nova 风格的单页外观图鉴**：把官方 `reka-nova` 注册表里的全部 **68 个 UI 组件** 一个不落地摆在同一页上，每个组件给一个可真实交互的示例。
-- 目的：方便自然人开发者**快速浏览各个组件在 Nova 皮肤下的外观**，同时通过「查看源码」直接读到组件实现，边看边了解 shadcn-vue。
-- 页面只有 **一个路由 `/`**，没有 vue-router、没有后端、没有登录、不做产品功能。
-- 取舍：**外观与交互演示的完整度 > 工程架构的复杂度**。68 个组件必须全部出现、全部可交互、浅色 / 深色都不漏底色；一个组件一个丰富的示例，不追求复刻官网全部示例变体。
-- 底线：`pnpm build` 必须通过；1440px 与 390px 宽度下不能出现页面级横向滚动；构建后无控制台报错。
+- **shadcn-vue × Nova 风格的外观图鉴**，两个页面：
+  - `/`：把官方 `reka-nova` 注册表里的全部 **68 个 UI 组件** 一个不落地摆在同一页上，每个组件给一个可真实交互的示例，并可查看源码。
+  - `/official`：**官方卡片精选**——把官网首页卡片瀑布（16 张）、`/create` 默认预览（35 张）、`/create` 预览二（33 张）共 **84 张**官方卡片源码搬进来，做成可搜索、可切浅深色的响应式卡片墙。
+- 目的：方便自然人开发者**快速浏览各组件与官方成品卡片在 Nova 皮肤下的外观**，同时通过「查看源码」/ 官方原码直接学习 shadcn-vue。
+- 路由只有 `/` 与 `/official`（vue-router 4，history 模式，两个页面都懒加载）；没有后端、没有登录、不做产品功能。
+- 取舍：**外观与交互演示的完整度 > 工程架构的复杂度**。68 个组件必须全部出现、全部可交互、浅色 / 深色都不漏底色；官方卡片优先保留官网原结构，必要适配必须透明记录；不为了“完整”引入重型依赖。
+- 底线：`pnpm build` 必须通过；1440px / 1600px 与 390px 宽度下不能出现页面级横向滚动；两个页面构建后都无控制台报错。
 
 ## 2. 技术栈
 
 | 层 | 选型 | 版本 | 备注 |
 | --- | --- | --- | --- |
 | 框架 | Vue 3 + TypeScript | 3.5.47 / ~6.0.3 | 全部 `<script setup lang="ts">` |
+| 路由 | vue-router | 4.6.5 | 仅 `/` 与 `/official` 两个路由，页面懒加载 |
 | 构建 | Vite + `@vitejs/plugin-vue` | 8.4.3 / 6.1.1 | 别名 `@ -> src` |
 | 样式 | Tailwind CSS v4 + `@tailwindcss/vite` | 4.3.5 | CSS-first，无 `tailwind.config.js` |
 | 组件 | shadcn-vue（风格 `reka-nova`） | 2.9.0 | 68 个组件源码在 `src/components/ui/` |
@@ -28,13 +31,14 @@
 | 验证码 | vue-input-otp | 0.4.0 | InputOTP 必需 |
 | Toast | vue-sonner | 2.1.0 | Sonner 与示例反馈共用 |
 | 日期 | `@internationalized/date` | 3.12.4 | Calendar / RangeCalendar 示例 |
+| 二维码 | qrcode | 1.5.4 | 官方 `preview-02/QrConnect` 卡片生成真实 QR SVG |
 | 源码高亮 | shiki | 4.6.1 | 仅 `code-block` 组件自身引用；本项目源码面板用原生 `CodeBlockContent`，未加载 shiki 高亮器 |
 
 版本策略：
 
-- 基础依赖的版本与 `E:\Project\TempProject\LearnProject261212\shadcn-gallery` 保持一致，最大化复用本机 pnpm store。
-- 在参考项目基础上只新增了 `embla-carousel-vue`、`vee-validate`、`vue-input-otp`、`vue-sonner`、`@internationalized/date`（其中 vue-sonner 已在 store 缓存）。
-- 明确不装：`@unovis/vue`（图表重、本项目用原生 SVG 演示 `ChartContainer` + 主题变量）、`zod`（Form 用 vee-validate 原生规则函数）、Pinia、vue-router、Element Plus 等。
+- 基础依赖的版本与 `E:\Project\TempProject\LearnProject261212\shadcn-gallery` 保持一致，最大化复用本机 pnpm store（`vue-router@4.6.5` 也在参考项目里出现过）。
+- 在参考项目基础上只新增了 `embla-carousel-vue`、`vee-validate`、`vue-input-otp`、`vue-sonner`、`@internationalized/date`、`qrcode`（以及 `vue-router`）。
+- 明确不装：`@unovis/vue` / `@unovis/ts`（会连带 three、leaflet、maplibre-gl 等，官方卡片的图表用 `src/components/official/charts.ts` 轻量 SVG 兼容层）、`@hugeicons/core-free-icons`（解包约 80 MB，图标统一换 Lucide）、`@tanstack/vue-table`、`@tabler/icons-vue`、`zod`、Pinia、Element Plus 等。
 
 ## 3. 命令
 
@@ -64,7 +68,8 @@ ShadcnVueNovaComponentAppearanceLearn/
 │   ├── 01-shadcn-vue入门.md
 │   ├── 02-Nova样式变量系统.md
 │   ├── 03-与pocket-chat样式对比.md
-│   └── 04-踩坑与验证笔记.md
+│   ├── 04-踩坑与验证笔记.md
+│   └── 05-官方精选页与适配说明.md
 ├── components.json              # shadcn-vue CLI 配置（style: reka-nova）
 ├── public/
 │   ├── favicon.svg
@@ -73,25 +78,40 @@ ShadcnVueNovaComponentAppearanceLearn/
 ├── src/
 │   ├── components/
 │   │   ├── ui/                  # 68 个 Nova 组件（477 个文件），CLI 生成物 + 少量本地改动
-│   │   ├── gallery/             # 展厅外壳
-│   │   │   ├── GalleryHeader.vue     # 顶栏：Logo、主题切换、移动端目录按钮
+│   │   ├── gallery/             # 组件图鉴外壳
+│   │   │   ├── GalleryHeader.vue     # 顶栏：Logo、主题切换、移动端目录按钮、官方精选入口
 │   │   │   ├── GallerySidebar.vue    # 桌面侧栏 / 移动端抽屉共用的目录
-│   │   │   ├── GalleryHero.vue       # 标题区 + Nova 主题变量速览卡
+│   │   │   ├── GalleryHero.vue       # 标题区 + Nova 主题变量速览卡 + 官方精选入口
 │   │   │   ├── GalleryToolbar.vue    # 吸顶的分类 Tabs + 搜索框
 │   │   │   ├── ShowcaseCard.vue      # 单个组件展品卡（序号、说明、演示舞台、源码入口）
 │   │   │   └── SourceSheet.vue       # 右侧源码面板（懒加载 raw 源码、文件切换、复制、依赖信息）
-│   │   └── showcase/demos/      # 68 个示例组件：<PascalName>Demo.vue
+│   │   ├── showcase/demos/      # 68 个示例组件：<PascalName>Demo.vue
+│   │   ├── official/            # 官方精选页的 84 张官方卡片源码 + 兼容层（详见第 4.2 节）
+│   │   │   ├── charts.ts             # Unovis 的轻量 SVG 兼容层（VisXYContainer / VisDonut 等）
+│   │   │   ├── home/                 # 15 张首页卡片 + MessageScrollerDemo + MessageAnimated
+│   │   │   ├── preview-02/           # /create 默认预览 35 个组件
+│   │   │   └── preview/              # /create 预览二 33 个组件
+│   │   └── IconPlaceholder.vue  # 官方卡片用的 Lucide 图标名 → 组件显式映射
+│   ├── composables/
+│   │   └── useDesignSystemSearchParams.ts   # 官方卡片的固定 nova/lucide/geist 参数兼容层
 │   ├── lib/
 │   │   ├── source.ts            # import.meta.glob('?raw') 懒加载 src/components/ui 源码
+│   │   ├── message-scroller-demo.ts  # 官方聊天流式演示脚本（useDemoChat）
+│   │   ├── fonts.ts             # StyleOverview 用的极简字体列表（Geist）
 │   │   └── utils.ts             # export { cn } from 'cn'
-│   ├── pages/GalleryPage.vue    # 唯一的页面：状态、筛选、跳转、布局
+│   ├── registry/styles.ts       # StyleOverview 用的极简风格列表（Nova）
+│   ├── router/index.ts          # 两个路由：/（组件图鉴）与 /official（官方精选）
+│   ├── pages/
+│   │   ├── GalleryPage.vue      # 68 组件图鉴：状态、筛选、跳转、布局
+│   │   └── OfficialPage.vue     # 官方精选：三套陈列、搜索、吸顶导航、瀑布布局
 │   ├── showcase/
 │   │   ├── catalog.json         # 组件轻量元数据（68 条：name/title/deps/registryDeps/fileCount）
 │   │   ├── registry.ts          # 分类、中文说明、wide 标记、demo 映射
 │   │   └── types.ts
-│   ├── App.vue                  # TooltipProvider + GalleryPage + Toaster
-│   ├── main.ts
-│   └── style.css                # Nova 主题变量 + 自托管字体 + 展厅工具类
+│   ├── types/qrcode.d.ts        # qrcode 模块声明
+│   ├── App.vue                  # TooltipProvider + RouterView + Toaster
+│   ├── main.ts                  # createApp(App).use(router)
+│   └── style.css                # Nova 主题变量 + 自托管字体 + 展厅工具类 + ms-slide-up
 ├── index.html
 └── vite.config.ts
 ```
@@ -128,7 +148,23 @@ ShadcnVueNovaComponentAppearanceLearn/
 - 不写没验证过的 API；示例代码片段尽量能直接对应到本仓库文件。
 - 笔记更新与代码改动一起提交，提交信息用 `docs(notes): ...` 或对应 `type(scope)`。
 
+### 4.2 官方精选页（`/official`）
+
+完整说明与适配清单见 `docs/05-官方精选页与适配说明.md`，这里只记规则：
+
+- 三套陈列共 84 张：首页瀑布 16（15 张卡片 + `MessageScrollerDemo`，`CardsDemo` 的固定列布局改成响应式 CSS columns）、preview-02 35（官网 `page.vue` 用 33 + 未挂载的 `AlbumCard`、`CatalogToolbar`）、preview 33（官网用 31 + 未挂载的 `AssignIssue`、`BarVisualizer`）。
+- 源码位置：`src/components/official/{home,preview-02,preview}/`；顺序与搜索索引在 `OfficialPage.vue` 的 `homeOrder` / `preview02Order` / `previewOrder`；通过 `import.meta.glob(..., { eager: true })` 自动映射。新增 / 删除官方卡片时三处要同步：文件、顺序数组、文档与验收数量。
+- 页面交互：顶栏双向切换 `/` ↔ `/official`；区块按钮滚动联动（IntersectionObserver）；搜索按卡片名过滤（camelCase 拆词）；`CatalogToolbar` 不是卡片，单独渲染在 preview-02 卡片墙上方。
+- 适配规则（不要引入重型依赖）：
+  - 图标统一用 `@lucide/vue`；`IconPlaceholder.vue` 只维护显式映射表，禁止 `import * as icons`。官方卡片里出现新 `lucide` 名称时补进映射表。
+  - 图表统一走 `src/components/official/charts.ts`（原生 SVG 兼容层）；不装 Unovis。兼容层只覆盖卡片用到的柱状 / 堆叠 / 面积 / 折线 / 环形 / X 轴标签，不提供 hover tooltip。
+  - 官方仓库的自动导入在本项目不存在：搬新卡片时显式补 `import { ref, computed, onMounted } from "vue"`；官方内部模块（`useDesignSystemSearchParams`、`@/lib/fonts`、`@/registry/styles`、`IconPlaceholder`）用本项目的兼容文件。
+  - 官方卡片的远程图片（GitHub 头像、Unsplash 图）保持原样，离线时仅这些图片缺失；其他卡片不依赖网络。
+- 验证：`pnpm build` 通过；Chrome headless 确认 84 张卡片、三套数量 16/35/33、1600px 与 390px 无横向溢出、图表 SVG / QR 正常、0 控制台报错、`/` ↔ `/official` 切换正常。`docs/05` 第 8 节有本次记录。
+
 ## 5. 示例（demos）编写约定
+
+本节针对 `/` 的 68 组件图鉴。官方精选页 `/official` 的卡片是官网源码副本，放 `src/components/official/`，规则见第 4.2 节，不要混进 `showcase/demos/`。
 
 每个示例是一个独立 SFC，文件名必须严格等于 `toPascal(组件名) + 'Demo.vue'`（例如 `alert-dialog` → `AlertDialogDemo.vue`）。
 
@@ -170,7 +206,7 @@ ShadcnVueNovaComponentAppearanceLearn/
 - 字体：`src/style.css` 用 `@font-face` 加载 `public/fonts/geist-latin-wght-normal.woff2`（Fontsource CDN 下载的 Geist Variable，约 29 KB），中文回退 `PingFang SC / Microsoft YaHei`；不要改回 Google Fonts 外链。
 - `src/style.css` 末尾的展厅工具类：`.demo-stage`（点阵舞台背景）、`.nice-scroll`（细滚动条）、`.hero-grid`（Hero 网格，带 `mask-image`）、`@media (prefers-reduced-motion)` 关闭平滑滚动。除此之外不写全局样式。
 - 官方组件说明与设计细节可参考 `E:\Project\TempProject\LearnProject261212\shadcn-gallery\docs\nova-风格笔记.md`。
-- 想弄明白变量每一层怎么来的、怎么加 token / 换主色，看本项目 `docs/02-Nova样式变量系统.md`；和 `pocket-chat\vue3` 的对照看 `docs/03-与pocket-chat样式对比.md`。
+- 想弄明白变量每一层怎么来的、怎么加 token / 换主色，看本项目 `docs/02-Nova样式变量系统.md`；和 `pocket-chat\vue3` 的对照看 `docs/03-与pocket-chat样式对比.md`；官方精选页的来源与适配看 `docs/05-官方精选页与适配说明.md`。
 
 ## 7. `src/components/ui/` 的本地改动（重要）
 
@@ -203,15 +239,16 @@ ShadcnVueNovaComponentAppearanceLearn/
 - [x] 68 个示例在 Chrome headless 下无 `Runtime.exceptionThrown`、无 console error / warning；关键交互（Dialog、AlertDialog、Sheet、Drawer、Popover、DropdownMenu、ContextMenu、Select、Combobox、Command、Pagination、Questionnaire、MessageScroller、Stepper、Progress、Accordion、Tabs、Sidebar、Tooltip、HoverCard、NavigationMenu）实测通过。
 - [x] 源码面板可按组件懒加载全部源码文件、切换文件、复制按钮可用，依赖 / 组合组件信息正确。
 - [x] 移动端（390px）：目录 Sheet 打开、点分类筛选并自动关闭。
-- [x] 自然人浏览器里的整体效果验收（2026-12-17 已确认“效果很好”）；之后每次改样式 / 加示例仍建议由自然人截图复核。
-- [x] `docs/` 学习笔记 4 篇 + 索引完成，且与 `pocket-chat\vue3`、`src/style.css` 当前源码核对一致。
+- [x] 官方精选页 `/official`：三套陈列 16 / 35 / 33 = 84 张；1600px 与 390px 无页面级横向溢出；11 张图表卡片渲染 SVG；`QrConnect` 生成二维码 SVG；搜索 `saving` 命中 3 张、清空恢复 84 张；`/` ↔ `/official` 双向切换正常；Chrome headless 0 控制台报错。
+- [x] 自然人浏览器里的组件图鉴整体效果验收（2026-12-17 已确认“效果很好”）；官方精选页与之后每次改样式 / 加示例仍建议由自然人截图复核。
+- [x] `docs/` 学习笔记 5 篇 + 索引完成，且与 `pocket-chat\vue3`、`src/style.css`、官方卡片源码当前状态核对一致。
 
 ## 10. 明确不做
 
-- 不做多页面 / 路由 / 独立详情 URL；不做 SSR / Nuxt / 部署。
-- 不做 8 套风格切换（只展示 Nova）；不做官网 391 个 demo 的逐一复刻。
+- 68 组件图鉴保持单页，不为单个组件做独立详情路由；全站只保留 `/` 与 `/official` 两个路由，不为 34 套 block / 23 个图表 / 393 个 demo 逐个建页。
+- 不做 8 套风格切换（只展示 Nova）；不做官网 391 个 demo 的逐一复刻；`/official` 暂不搬 `new-york-v4` blocks / charts、`cards.vue` 单文件墙、整站克隆与旧版 v1 卡片。
 - 不做在线代码编辑 / 沙箱运行 / 一键下载整页。
-- 不引入图表库、不为了「看起来完整」加更多 npm 依赖。
+- 不引入 Unovis、Hugeicons、TanStack Table 等重型依赖；不为了「看起来完整」加更多 npm 依赖。
 - 不做单元测试；`pnpm build` + Chrome headless 冒烟即为验证手段。
 
 ## 11. 后续可以加（按需，不提前做）
@@ -221,3 +258,4 @@ ShadcnVueNovaComponentAppearanceLearn/
 - 导出组件外观截图 / 整页 PDF 作为速查表。
 - 在页面里加一个「学习笔记」入口（例如 Hero 或页脚链接），把 `docs/` 的内容做成可浏览的页面；目前笔记只以 Markdown 文件存在 `docs/`。
 - 增加「跟随系统主题」选项（当前 `useDark` 默认浅色，只有浅 / 深切换；VueUse 已支持 `auto` 存储值）。
+- 官方精选页后续可加：每张卡片「查看源码」弹层（复用 `SourceSheet` 的 raw glob 思路读取 `src/components/official/`）；再开一个独立页放 8 套皮肤对比或 34 套整页 block；给官方图表兼容层补 hover tooltip。

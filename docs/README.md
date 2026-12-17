@@ -12,6 +12,7 @@
 | [02-Nova样式变量系统.md](./02-Nova样式变量系统.md) | 逐段拆解 `src/style.css`：`@theme inline`、`:root` / `.dark` 的每个变量、oklch、半径推导、暗色原理、如何换肤 / 加 token | 想改主题色、圆角、字体，或调试“为什么深色下这块是白的” |
 | [03-与pocket-chat样式对比.md](./03-与pocket-chat样式对比.md) | 和 `E:\Project\TempProject\LearnProject261212\pocket-chat\vue3` 的逐项对比：设计哲学、变量分层、Tailwind v3 vs v4、Element Plus / Naive UI vs shadcn-vue、迁移与借鉴思路 | 已经在用 pocket-chat 那套写法，想知道两边为什么长得不一样 |
 | [04-踩坑与验证笔记.md](./04-踩坑与验证笔记.md) | 这次做 68 个组件图鉴时实际踩到的坑（类型检查假通过、Reka 受控类型、Sidebar fixed、Command 自动聚焦……）与无浏览器 / 有 Chrome headless 时的验证方法 | 改示例、加组件、排查构建或交互问题时 |
+| [05-官方精选页与适配说明.md](./05-官方精选页与适配说明.md) | 新页面 `/official` 放了什么（84 张官方卡片）、源码来源、Hugeicons→Lucide 与 Unovis→轻量 SVG 等适配、暂未搬的官方内容、后续如何再加一张官方卡片 | 想看官网成品卡片，或准备扩展 `/official` 时 |
 
 ## 推荐阅读顺序
 
@@ -19,6 +20,7 @@
 2. **再拆主题**：对照浏览器 DevTools 的 Computed / Styles 面板读 `02-Nova样式变量系统.md`，在页面上点一下右上角深色切换，看 `html` 的 class 和 `--primary` 的值怎么变。
 3. **最后对照旧经验**：读 `03-与pocket-chat样式对比.md`，把 `pocket-chat` 里的 `--color-*`、`--el-color-*` 映射到 Nova 的语义 token 上。
 4. `04-踩坑与验证笔记.md` 当工具书，遇到问题再查。
+5. 想看官方成品卡片是怎么用这些组件拼出来的，读 `05-官方精选页与适配说明.md`，并打开页面 `/official` 对照源码。
 
 ## 怎么配合图鉴页面学
 
