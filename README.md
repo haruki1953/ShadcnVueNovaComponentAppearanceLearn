@@ -84,6 +84,8 @@ src/
 - 图表示例用原生 SVG 消费 `ChartContainer` 注入的 `--color-*` 变量，因此没有安装 `@unovis/vue`。
 - `/official` 的官方卡片源码来自 `unovue/shadcn-vue` 的 `dev` 分支（首页卡片、preview-02、preview 快照与 `MessageScrollerDemo` 等），只做了轻量适配；其中 `AssignIssue`、`Contributors`、`NoTeamMembers`、`ObservabilityCard`、`AlbumCard` 保留了官网原有的 GitHub / Unsplash 远程图片，离线时这些图片不显示，其余卡片不受影响。
 
-## 说明
+## 说明与许可
 
-本项目仅用于本地学习与外观参考；shadcn-vue、Reka UI、Lucide 等版权归各自项目所有。
+- GitHub 公开仓库：<https://github.com/haruki1953/ShadcnVueNovaComponentAppearanceLearn>
+- 本项目代码以 [MIT License](./LICENSE) 开源；`src/components/ui/` 与 `src/components/official/` 中的 shadcn-vue 官方源码（MIT）、自托管的 Geist 字体（SIL OFL 1.1）等第三方作品的版权与许可见 [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)。
+- 本项目仅用于学习与外观参考；shadcn-vue、Reka UI、Lucide 等版权归各自项目所有。

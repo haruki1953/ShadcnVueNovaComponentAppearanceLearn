@@ -224,9 +224,10 @@ ShadcnVueNovaComponentAppearanceLearn/
 
 ## 8. Git 约定
 
-- 仓库在 i3 本机，分支 `main`；`user.name = opencode-ai`、`user.email = ai@local`、`core.autocrlf = false`。
+- 仓库在 i3 本机，分支 `main`；`user.name = koharu`、`user.email = kiniun-koharu@outlook.com`、`core.autocrlf = false`。
 - 提交信息中文：`type(scope): 描述`，type 取 `feat / fix / refactor / style / docs / chore`；每个能跑通的节点提交一次。
-- 只做 `status / log / diff / add / commit / branch / tag`；**禁止** `reset --hard`、`checkout -- .`、`clean -fd`、`stash`、`rebase`、`merge`、`push`（工作区由两台机器通过 Syncthing 共享）。
+- 只做 `status / log / diff / add / commit / branch / tag`；**禁止** `reset --hard`、`checkout -- .`、`clean -fd`、`stash`、`rebase`、`merge`（工作区由两台机器通过 Syncthing 共享）。
+- **已授权推送**：本项目已获自然人开发者授权，可将 `main` 普通推送到 GitHub 公开仓库 <https://github.com/haruki1953/ShadcnVueNovaComponentAppearanceLearn>（remote `origin`）；仍然**禁止** `push --force`、禁止改写已推送的历史，其他分支推送前先确认。
 - 提交前必须 `pnpm build` 通过；`.gitignore` 已忽略 `node_modules/`、`dist/` 等。
 
 ## 9. 验收清单
