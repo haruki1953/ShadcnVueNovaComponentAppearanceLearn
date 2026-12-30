@@ -210,7 +210,7 @@ Nova 的 Button 变体在 `button/index.ts` 里由 `cva` 定义，组件只负�
 | 样式文件分布 | 8 个样式文件（base / tailwind / color / transition / animation / element-plus / nunito / main）+ tailwind 配置 | `src/style.css` 一个 + 组件内类名 |
 | 构建时样式处理 | Sass 编译 + PostCSS + Tailwind v3 + EP 主题 CSS | Tailwind v4 Vite 插件，一个 `@import "tailwindcss"` |
 | 自动导入 | `unplugin-auto-import`（`ref`、`computed`、`useHead`、Naive hooks）+ `unplugin-vue-components`（`El*`、`N*`、`Ri*`） | 无自动导入，所有 API / 组件显式 import；`components.d.ts` 这类文件不存在 |
-| 依赖体量 / 内存 | 较重：Element Plus + Naive UI + Sass + Pinia + Query + PWA 等，适合完整聊天应用 | 很轻：只装展示 68 个组件所需的最小依赖；i3 6G 内存友好 |
+| 依赖体量 / 内存 | 较重：Element Plus + Naive UI + Sass + Pinia + Query + PWA 等，适合完整聊天应用 | 很轻：只装展示 68 个组件所需的最小依赖；i3 8G 内存友好 |
 | 升级风险 | UI 库升级可能改变内部 DOM，需要回归 SCSS 覆盖 | 组件源码在自己仓库，升级是“有意识地拉新版本并合并本地改动” |
 
 ## 7. 互相借鉴什么
@@ -276,4 +276,4 @@ A：Nova 是“角色”模型：一个角色（如 `--primary`）服务全部�
 A：pocket-chat 同时接了 Element Plus（CSS 变量 + `.dark`）、Naive UI（JS 主题对象）和自研样式，三套机制无法只靠 CSS 统一；Nova 所有组件只依赖同一组 CSS 变量，所以 `<html class="dark">` 一改全变。个别需要按主题切换不同透明度的地方，用 `dark:` 类就够了。
 
 **Q：哪个性能更好 / 更省内存？**  
-A：运行时两者都是 CSS 变量切换，主题切换成本都很低。差异主要在工程侧：Nova Gallery 没有 Sass 编译、没有两个大型 UI 库、没有 PWA / 自动导入插件，依赖和内存明显更轻；pocket-chat 功能更完整，体积和构建复杂度也更高。对本机 6G 内存的 i3 来说，Nova Gallery 这种轻量单页更适合做“组件外观参考”。
+A：运行时两者都是 CSS 变量切换，主题切换成本都很低。差异主要在工程侧：Nova Gallery 没有 Sass 编译、没有两个大型 UI 库、没有 PWA / 自动导入插件，依赖和内存明显更轻；pocket-chat 功能更完整，体积和构建复杂度也更高。对本机 8G 内存的 i3 来说，Nova Gallery 这种轻量单页更适合做“组件外观参考”。

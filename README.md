@@ -4,12 +4,18 @@
 
 ## 快速开始
 
+环境要求：Node 22+、pnpm 10+。
+
 ```bash
-pnpm install        # 依赖版本与 shadcn-gallery 对齐，本机 store 大多可复用
+git clone https://github.com/haruki1953/ShadcnVueNovaComponentAppearanceLearn.git
+cd ShadcnVueNovaComponentAppearanceLearn
+pnpm install        # 依赖版本锁定在 pnpm-lock.yaml
 pnpm dev            # 本地预览（默认 http://localhost:5173）
 pnpm build          # 类型检查 + 生产构建（唯一验收标准）
 pnpm preview        # 预览 dist/（默认 http://localhost:4173）
 ```
+
+需要局域网内其他设备访问时，用 `pnpm preview --host 0.0.0.0` 启动。
 
 页面入口：
 
