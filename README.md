@@ -2,6 +2,8 @@
 
 把 **shadcn-vue `reka-nova` 风格的全部 68 个 UI 组件** 放在一个页面里，方便逐个看外观、点交互、读源码；另有一个 **官方精选页 `/official`**，把官网首页瀑布与 `/create` 两套预览里的 **84 张官方成品卡片** 也原样搬进来。只用来看和学，不是产品模板。
 
+在线预览：<https://shadcnvuenovacomponentappearancelearn.pages.dev/>（Cloudflare Pages，支持直接访问 `/official`）。
+
 ## 快速开始
 
 环境要求：Node 22+、pnpm 10+。
